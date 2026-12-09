@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ImonesForma } from './imones-forma/imones-forma';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ImonesForma],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

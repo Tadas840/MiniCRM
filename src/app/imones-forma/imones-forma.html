@@ -1,0 +1,60 @@
+<h2>Įmonės registracija</h2>
+
+<form [formGroup]="imonesForma" (ngSubmit)="registruotis()">
+
+  <div class="laukas">
+    <label for="pavadinimas">Įmonės pavadinimas *</label>
+    <input type="text" id="pavadinimas" formControlName="pavadinimas" [class.neteisingas]="arKlaida('pavadinimas')">
+    @if (arKlaida('pavadinimas')) {
+      @if (imonesForma.get('pavadinimas')?.hasError('required')) {
+        <span class="klaida">Įmonės pavadinimas yra privalomas</span>
+      } @else {
+        <span class="klaida">Pavadinimas turi būti nuo 2 iki 30 simbolių</span>
+      }
+    }
+  </div>
+
+  <div class="laukas">
+    <label for="kodas">Įmonės kodas</label>
+    <input type="text" id="kodas" formControlName="kodas" [class.neteisingas]="arKlaida('kodas')">
+    @if (arKlaida('kodas')) {
+      <span class="klaida">Įmonės kodas turi būti sudarytas tik iš skaičių</span>
+    }
+  </div>
+
+  <div class="laukas">
+    <label for="pvm">PVM registracijos kodas</label>
+    <input type="text" id="pvm" formControlName="pvm" placeholder="LT123456789" [class.neteisingas]="arKlaida('pvm')">
+    @if (arKlaida('pvm')) {
+      <span class="klaida">PVM kodas turi būti skaičiai arba LT ir skaičiai</span>
+    }
+  </div>
+
+  <div class="laukas">
+    <label for="adresas">Adresas</label>
+    <input type="text" id="adresas" formControlName="adresas">
+  </div>
+
+  <div class="laukas">
+    <label for="email">El. pašto adresas *</label>
+    <input type="email" id="email" formControlName="email" [class.neteisingas]="arKlaida('email')">
+    @if (arKlaida('email')) {
+      @if (imonesForma.get('email')?.hasError('required')) {
+        <span class="klaida">El. pašto adresas yra privalomas</span>
+      } @else {
+        <span class="klaida">Neteisingas el. pašto adresas</span>
+      }
+    }
+  </div>
+
+  <div class="laukas">
+    <label for="telefonas">Telefonas</label>
+    <input type="text" id="telefonas" formControlName="telefonas" placeholder="+37065312345" [class.neteisingas]="arKlaida('telefonas')">
+    @if (arKlaida('telefonas')) {
+      <span class="klaida">Telefonas turi būti formato +37065312345 (10-12 simbolių)</span>
+    }
+  </div>
+
+  <button type="submit">Registruotis</button>
+
+</form>

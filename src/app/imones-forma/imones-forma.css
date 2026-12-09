@@ -1,0 +1,28 @@
+.laukas {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+input {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+input.neteisingas {
+  border: 1px solid red;
+}
+
+.klaida {
+  color: red;
+  font-size: 13px;
+}
+
+button {
+  padding: 8px 16px;
+  cursor: pointer;
+}
