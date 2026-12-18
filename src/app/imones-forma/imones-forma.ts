@@ -6,7 +6,6 @@ import { ImonesService } from '../imones.service';
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-imones-forma',
-  styleUrl: './imones-forma.css',
   templateUrl: './imones-forma.html',
 })
 export class ImonesForma {

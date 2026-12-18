@@ -1,0 +1,80 @@
+<section class="prisijungimas">
+  <h2>{{ registracija() ? 'Registracija' : 'Prisijungimas' }}</h2>
+
+  @if (auth.sesijaBaigesi()) {
+    <p class="pranesimas info" role="status">Sesija baigėsi. Prisijunkite iš naujo.</p>
+  }
+
+  <form [formGroup]="forma" (ngSubmit)="pateikti()">
+    <div class="laukas">
+      <label for="prisijungimo-email">El. pašto adresas</label>
+      <input
+        type="email"
+        id="prisijungimo-email"
+        formControlName="email"
+        autocomplete="email"
+        [class.neteisingas]="arKlaida('email')"
+      />
+      @if (arKlaida('email')) {
+        @if (forma.controls.email.hasError('required')) {
+          <span class="klaida">El. pašto adresas yra privalomas</span>
+        } @else {
+          <span class="klaida">Neteisingas el. pašto adresas</span>
+        }
+      }
+    </div>
+
+    <div class="laukas">
+      <label for="slaptazodis">Slaptažodis</label>
+      <input
+        type="password"
+        id="slaptazodis"
+        formControlName="slaptazodis"
+        [attr.autocomplete]="registracija() ? 'new-password' : 'current-password'"
+        [class.neteisingas]="arKlaida('slaptazodis')"
+      />
+      @if (arKlaida('slaptazodis')) {
+        @if (forma.controls.slaptazodis.hasError('required')) {
+          <span class="klaida">Slaptažodis yra privalomas</span>
+        } @else {
+          <span class="klaida">Slaptažodis turi būti bent 6 simbolių</span>
+        }
+      }
+    </div>
+
+    @if (registracija()) {
+      <div class="laukas">
+        <label for="pakartotas">Pakartokite slaptažodį</label>
+        <input
+          type="password"
+          id="pakartotas"
+          formControlName="pakartotas"
+          autocomplete="new-password"
+          [class.neteisingas]="slaptazodziaiNesutampa"
+        />
+        @if (slaptazodziaiNesutampa) {
+          <span class="klaida">Slaptažodžiai nesutampa</span>
+        }
+      </div>
+    }
+
+    <button type="submit" [disabled]="vykdoma()">
+      @if (vykdoma()) {
+        Jungiamasi...
+      } @else {
+        {{ registracija() ? 'Registruotis' : 'Prisijungti' }}
+      }
+    </button>
+
+    @if (klaida()) {
+      <p class="pranesimas nesekme" role="alert">{{ klaida() }}</p>
+    }
+  </form>
+
+  <p class="perjungimas">
+    {{ registracija() ? 'Jau turite paskyrą?' : 'Neturite paskyros?' }}
+    <button type="button" class="nuoroda" (click)="keistiRezima()" [disabled]="vykdoma()">
+      {{ registracija() ? 'Prisijunkite' : 'Užsiregistruokite' }}
+    </button>
+  </p>
+</section>

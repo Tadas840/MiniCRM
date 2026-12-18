@@ -1,1 +1,53 @@
-/* You can add global styles to this file, and also import other style files */
+/* Bendri formų ir pranešimų stiliai */
+
+.laukas {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+input {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+input.neteisingas {
+  border: 1px solid red;
+}
+
+.klaida {
+  color: red;
+  font-size: 13px;
+}
+
+button {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.pranesimas {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.sekme {
+  background: #e6f4ea;
+  border: 1px solid #34a853;
+  color: #1e6b34;
+}
+
+.nesekme {
+  background: #fdecea;
+  border: 1px solid #d93025;
+  color: #a50e0e;
+}

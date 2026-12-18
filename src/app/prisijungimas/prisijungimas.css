@@ -1,0 +1,25 @@
+.prisijungimas {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 4px 20px 16px;
+}
+
+.info {
+  background: #e8f0fe;
+  border: 1px solid #1a73e8;
+  color: #174ea6;
+}
+
+.perjungimas {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+button.nuoroda {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #1a73e8;
+  text-decoration: underline;
+  font-size: inherit;
+}

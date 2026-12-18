@@ -1,7 +1,18 @@
 <main>
   <h1>Mini {{ title() }}</h1>
-  <app-imones-forma (issaugota)="sarasas.ikelti()" />
-  <app-imoniu-sarasas #sarasas />
+
+  @if (auth.vartotojas(); as vartotojas) {
+    <div class="vartotojas">
+      <span>Prisijungęs: <strong>{{ vartotojas.email }}</strong></span>
+      <button type="button" (click)="auth.atsijungti()">Atsijungti</button>
+    </div>
+
+    <!-- duomenys kraunami tik prisijungus: komponentai sukuriami tik šiame bloke -->
+    <app-imones-forma (issaugota)="sarasas.ikelti()" />
+    <app-imoniu-sarasas #sarasas />
+  } @else {
+    <app-prisijungimas />
+  }
 </main>
 
 <router-outlet />

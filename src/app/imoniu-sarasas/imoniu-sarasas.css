@@ -8,11 +8,6 @@ section {
   align-items: center;
 }
 
-button {
-  padding: 6px 12px;
-  cursor: pointer;
-}
-
 .kraunama {
   display: flex;
   align-items: center;
@@ -35,19 +30,8 @@ button {
   }
 }
 
-.pranesimas {
-  padding: 8px 12px;
-  border-radius: 4px;
-}
-
 .pranesimas p {
   margin: 0 0 8px;
-}
-
-.nesekme {
-  background: #fdecea;
-  border: 1px solid #d93025;
-  color: #a50e0e;
 }
 
 .kiekis,

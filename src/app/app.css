@@ -4,3 +4,20 @@ main {
   padding: 0 16px;
   margin: 30px auto;
 }
+
+.vartotojas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.vartotojas button {
+  padding: 6px 12px;
+}
