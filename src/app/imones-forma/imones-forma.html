@@ -6,7 +6,7 @@
     <label for="pavadinimas">Įmonės pavadinimas *</label>
     <input type="text" id="pavadinimas" formControlName="pavadinimas" [class.neteisingas]="arKlaida('pavadinimas')">
     @if (arKlaida('pavadinimas')) {
-      @if (imonesForma.get('pavadinimas')?.hasError('required')) {
+      @if (imonesForma.controls.pavadinimas.hasError('required')) {
         <span class="klaida">Įmonės pavadinimas yra privalomas</span>
       } @else {
         <span class="klaida">Pavadinimas turi būti nuo 2 iki 30 simbolių</span>
@@ -39,7 +39,7 @@
     <label for="email">El. pašto adresas *</label>
     <input type="email" id="email" formControlName="email" [class.neteisingas]="arKlaida('email')">
     @if (arKlaida('email')) {
-      @if (imonesForma.get('email')?.hasError('required')) {
+      @if (imonesForma.controls.email.hasError('required')) {
         <span class="klaida">El. pašto adresas yra privalomas</span>
       } @else {
         <span class="klaida">Neteisingas el. pašto adresas</span>
@@ -49,12 +49,21 @@
 
   <div class="laukas">
     <label for="telefonas">Telefonas</label>
-    <input type="text" id="telefonas" formControlName="telefonas" placeholder="+37065312345" [class.neteisingas]="arKlaida('telefonas')">
+    <input type="tel" id="telefonas" formControlName="telefonas" placeholder="+37065312345" [class.neteisingas]="arKlaida('telefonas')">
     @if (arKlaida('telefonas')) {
       <span class="klaida">Telefonas turi būti formato +37065312345 (10-12 simbolių)</span>
     }
   </div>
 
-  <button type="submit">Registruotis</button>
+  <button type="submit" [disabled]="saugoma()">
+    {{ saugoma() ? 'Saugoma...' : 'Registruotis' }}
+  </button>
+
+  @if (sekme()) {
+    <p class="pranesimas sekme" role="status">{{ sekme() }}</p>
+  }
+  @if (klaida()) {
+    <p class="pranesimas nesekme" role="alert">{{ klaida() }}</p>
+  }
 
 </form>

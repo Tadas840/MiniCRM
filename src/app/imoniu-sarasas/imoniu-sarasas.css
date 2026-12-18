@@ -1,0 +1,84 @@
+section {
+  margin-top: 32px;
+}
+
+.antraste {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.kraunama {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #555;
+}
+
+.suktukas {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ccc;
+  border-top-color: #1a73e8;
+  border-radius: 50%;
+  animation: sukimas 0.8s linear infinite;
+}
+
+@keyframes sukimas {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pranesimas {
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.pranesimas p {
+  margin: 0 0 8px;
+}
+
+.nesekme {
+  background: #fdecea;
+  border: 1px solid #d93025;
+  color: #a50e0e;
+}
+
+.kiekis,
+.tuscia {
+  color: #555;
+}
+
+.kortele {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.kortele h3 {
+  margin: 0 0 6px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+
+dt {
+  color: #666;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

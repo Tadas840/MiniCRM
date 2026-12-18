@@ -1,5 +1,6 @@
 main {
   font-family: Arial, sans-serif;
-  width: 400px;
+  max-width: 480px;
+  padding: 0 16px;
   margin: 30px auto;
 }

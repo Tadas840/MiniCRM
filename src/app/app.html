@@ -1,6 +1,7 @@
 <main>
   <h1>Mini {{ title() }}</h1>
-  <app-imones-forma />
+  <app-imones-forma (issaugota)="sarasas.ikelti()" />
+  <app-imoniu-sarasas #sarasas />
 </main>
 
 <router-outlet />

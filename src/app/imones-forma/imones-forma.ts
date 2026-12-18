@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Imone } from '../imone';
+import { ImonesService } from '../imones.service';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -8,35 +10,65 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
   templateUrl: './imones-forma.html',
 })
 export class ImonesForma {
+  private readonly imonesService = inject(ImonesService);
+
+  // pranešama tėviniam komponentui, kai įmonė sėkmingai išsaugota
+  readonly issaugota = output<Imone>();
+
+  readonly saugoma = signal(false);
+  readonly sekme = signal<string | null>(null);
+  readonly klaida = signal<string | null>(null);
+
+  // nonNullable: po reset() laukai tampa '' (ne null)
   imonesForma = new FormGroup({
-    pavadinimas: new FormControl('', [
-      Validators.required,
-      Validators.minLength(2),
-      Validators.maxLength(30),
-    ]),
-    kodas: new FormControl('', [Validators.pattern('^[0-9]+$')]),
-    pvm: new FormControl('', [Validators.pattern('^(LT)?[0-9]+$')]),
-    adresas: new FormControl(''),
-    email: new FormControl('', [Validators.required, Validators.email]),
-    telefonas: new FormControl('', [Validators.pattern('^\\+[0-9]{9,11}$')]),
+    pavadinimas: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(2), Validators.maxLength(30)],
+    }),
+    kodas: new FormControl('', { nonNullable: true, validators: [Validators.pattern('^[0-9]+$')] }),
+    pvm: new FormControl('', { nonNullable: true, validators: [Validators.pattern('^(LT)?[0-9]+$')] }),
+    adresas: new FormControl('', { nonNullable: true }),
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
+    telefonas: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.pattern('^\\+[0-9]{9,11}$')],
+    }),
   });
 
   // ar rodyti klaida prie lauko
-  arKlaida(laukas: string): boolean {
-    const kontrole = this.imonesForma.get(laukas);
-    return kontrole != null && kontrole.invalid && (kontrole.touched || kontrole.dirty);
+  arKlaida(laukas: keyof typeof this.imonesForma.controls): boolean {
+    const kontrole = this.imonesForma.controls[laukas];
+    return kontrole.invalid && (kontrole.touched || kontrole.dirty);
   }
 
   registruotis(): void {
+    this.sekme.set(null);
+    this.klaida.set(null);
+
     if (this.imonesForma.invalid) {
       this.imonesForma.markAllAsTouched();
-      console.log('Forma užpildyta neteisingai');
       return;
     }
 
-    console.log('Įmonė užregistruota:');
-    console.log(this.imonesForma.value);
+    this.saugoma.set(true);
+    this.imonesForma.disable();
 
-    this.imonesForma.reset();
+    this.imonesService.prideti(this.imonesForma.getRawValue()).subscribe({
+      next: (imone) => {
+        this.saugoma.set(false);
+        this.imonesForma.enable();
+        this.imonesForma.reset();
+        this.sekme.set(`Įmonė „${imone.pavadinimas}“ sėkmingai užregistruota.`);
+        this.issaugota.emit(imone);
+      },
+      error: (klaida: Error) => {
+        this.saugoma.set(false);
+        this.imonesForma.enable();
+        this.klaida.set(klaida.message);
+      },
+    });
   }
 }

@@ -1,0 +1,43 @@
+<section>
+  <div class="antraste">
+    <h2>Užregistruotos įmonės</h2>
+    <button type="button" (click)="ikelti()" [disabled]="kraunama()">Atnaujinti</button>
+  </div>
+
+  @if (kraunama()) {
+    <p class="kraunama" role="status">
+      <span class="suktukas" aria-hidden="true"></span>
+      Duomenys kraunami...
+    </p>
+  } @else if (klaida()) {
+    <div class="pranesimas nesekme" role="alert">
+      <p>{{ klaida() }}</p>
+      <button type="button" (click)="ikelti()">Bandyti dar kartą</button>
+    </div>
+  } @else {
+    <p class="kiekis">Užkrauta įmonių: {{ imones().length }}</p>
+
+    @for (imone of imones(); track imone.id) {
+      <article class="kortele">
+        <h3>{{ imone.pavadinimas }}</h3>
+        <dl>
+          @if (imone.kodas) {
+            <dt>Įmonės kodas</dt><dd>{{ imone.kodas }}</dd>
+          }
+          @if (imone.pvm) {
+            <dt>PVM kodas</dt><dd>{{ imone.pvm }}</dd>
+          }
+          @if (imone.adresas) {
+            <dt>Adresas</dt><dd>{{ imone.adresas }}</dd>
+          }
+          <dt>El. paštas</dt><dd>{{ imone.email }}</dd>
+          @if (imone.telefonas) {
+            <dt>Telefonas</dt><dd>{{ imone.telefonas }}</dd>
+          }
+        </dl>
+      </article>
+    } @empty {
+      <p class="tuscia">Įmonių dar nėra. Užregistruokite pirmąją!</p>
+    }
+  }
+</section>
